@@ -58,7 +58,7 @@ struct AnalyticsView: View {
                 .padding(.bottom, 24)
             }
             .background(AppBackground())
-            .navigationTitle(settings.tr("Финансовая аналитика"))
+            .navigationTitle(settings.tr("Аналитика"))
             .toolbar { MainToolbar() }
         }
     }

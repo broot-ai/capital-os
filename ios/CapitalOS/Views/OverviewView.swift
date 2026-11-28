@@ -71,11 +71,31 @@ struct OverviewView: View {
         }
     }
 
+    /// Период — стеклянные «пилюли»; выбранная подсвечена акцентом.
     private var periodPicker: some View {
-        Picker(settings.tr("Период обзора"), selection: $period) {
-            ForEach(Self.periods.indices, id: \.self) { i in Text(settings.tr(Self.periods[i])).tag(i) }
+        ScrollView(.horizontal, showsIndicators: false) {
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    ForEach(Self.periods.indices, id: \.self) { i in
+                        Button {
+                            withAnimation(.bouncy(duration: 0.3)) { period = i }
+                        } label: {
+                            Text(settings.tr(Self.periods[i]))
+                                .font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 9)
+                                .foregroundStyle(period == i ? Color.white : Color.primary)
+                        }
+                        .buttonStyle(.plain)
+                        .glassEffect(period == i ? Glass.regular.tint(Palette.accent).interactive() : Glass.regular.interactive(), in: .capsule)
+                        .accessibilityAddTraits(period == i ? .isSelected : [])
+                    }
+                }
+                .padding(.vertical, 2)
+            }
         }
-        .pickerStyle(.segmented)
+        .scrollClipDisabled()
+        .accessibilityLabel(settings.tr("Период обзора"))
     }
 
     private var accountsCard: some View {

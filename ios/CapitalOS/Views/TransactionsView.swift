@@ -111,9 +111,12 @@ struct EntryRow: View {
                 Text(subtitle(book)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 8)
-            AmountText(text: (entry.kind == .transfer ? "" : signed > 0 ? "+" : "−")
-                       + settings.money(entry.original ?? entry.amount, Ledger.entryCurrency(entry, in: book)),
-                       color: entry.kind == .income ? Palette.income : .primary)
+            VStack(alignment: .trailing, spacing: 2) {
+                AmountText(text: (entry.kind == .transfer ? "" : signed > 0 ? "+" : "−")
+                           + settings.money(entry.original ?? entry.amount, Ledger.entryCurrency(entry, in: book)),
+                           color: entry.kind == .income ? Palette.income : .primary)
+                Text(trailingCaption).font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+            }
         }
         .contentShape(.rect)
     }
@@ -122,12 +125,13 @@ struct EntryRow: View {
         var parts: [String] = []
         if !entry.title.trimmingCharacters(in: .whitespaces).isEmpty && !entry.category.isEmpty { parts.append(entry.category) }
         parts.append(book.account(entry.account)?.name ?? "")
-        if showTime, let d = ISODate.parse(entry.date) {
-            parts.append(d.formatted(.dateTime.hour().minute().locale(settings.locale)))
-        } else {
-            parts.append(settings.dayMonth(Ledger.bookedDate(entry)))
-        }
         return parts.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// Время (в списке по дням) или дата — под суммой, чтобы не обрезалось.
+    private var trailingCaption: String {
+        if showTime, let d = ISODate.parse(entry.date) { return d.formatted(.dateTime.hour().minute().locale(settings.locale)) }
+        return settings.dayMonth(Ledger.bookedDate(entry))
     }
 }
 
