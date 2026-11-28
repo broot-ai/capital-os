@@ -73,6 +73,9 @@ jobs:
           xcrun simctl install "$DEVICE" "$APP"
           xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 || true
           mkdir -p shots
+          # Пробный запуск: первый старт на холодном симуляторе дольше, иначе первый снимок пустой.
+          xcrun simctl launch "$DEVICE" app.capitalos.mobile -theme dark
+          sleep 15
           for theme in dark light; do
             for tab in overview transactions analytics debts profile newEntry; do
               xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
