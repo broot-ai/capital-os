@@ -57,6 +57,8 @@ jobs:
     name: Снимки экрана (симулятор)
     runs-on: macos-26
     needs: app
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Сборка и запуск в симуляторе
@@ -88,3 +90,20 @@ jobs:
         with:
           name: screenshots
           path: shots/
+      - name: Сохранить снимки в ветку ci-screenshots
+        if: github.event_name != 'pull_request'
+        run: |
+          sips -Z 1100 shots/*.png >/dev/null
+          mv shots /tmp/shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin ci-screenshots 2>/dev/null; then
+            git checkout -B ci-screenshots FETCH_HEAD
+          else
+            git checkout --orphan ci-screenshots
+            git rm -rf -q .
+          fi
+          rm -rf screens && mkdir screens && cp /tmp/shots/*.png screens/
+          git add screens
+          git commit -q -m "Screenshots for ${GITHUB_SHA::7}" || exit 0
+          git push origin ci-screenshots
