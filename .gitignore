@@ -1,0 +1,49 @@
+# Зависимости и сборка
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+coverage/
+.vite/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Supabase локально
+supabase/.branches/
+supabase/.temp/
+
+# Capacitor / нативные артефакты
+ios/App/Pods/
+ios/App/App/public/
+android/app/build/
+android/.gradle/
+android/app/src/main/assets/public/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Тестовые артефакты
+test-results/
+playwright-report/
+shots/
+
+# Системное и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+npm-debug.log*
