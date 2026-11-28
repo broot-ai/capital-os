@@ -31,13 +31,12 @@ jobs:
   app:
     name: CapitalOS — сборка приложения
     runs-on: macos-26
-    if: hashFiles('ios/CapitalOS.xcodeproj/project.pbxproj') != ''
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
       - name: Сборка для симулятора (без подписи)
         run: |
-          set -o pipefail
+          if [ ! -f ios/CapitalOS.xcodeproj/project.pbxproj ]; then echo "Проекта приложения ещё нет"; exit 0; fi
           xcodebuild build \
             -project ios/CapitalOS.xcodeproj \
             -scheme CapitalOS \
@@ -48,5 +47,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          if-no-files-found: ignore
           name: app-build-log
           path: app-build.log
