@@ -115,7 +115,7 @@ struct BrandMark: View {
                     Capsule().fill(Palette.accent).frame(width: 4, height: h)
                 }
             }
-            Text("CAPITAL").font(.headline.weight(.heavy)) + Text(" OS").font(.headline.weight(.heavy)).foregroundColor(Palette.accent)
+            Text("CAPITAL \(Text("OS").foregroundStyle(Palette.accent))").font(.headline.weight(.heavy))
         }
     }
 }

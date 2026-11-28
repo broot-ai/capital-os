@@ -52,3 +52,39 @@ jobs:
           if-no-files-found: ignore
           name: app-build-log
           path: app-build.log
+
+  screenshots:
+    name: Снимки экрана (симулятор)
+    runs-on: macos-26
+    needs: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка и запуск в симуляторе
+        run: |
+          set -e
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          [ -z "$DEVICE" ] && DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "device $DEVICE"
+          xcrun simctl boot "$DEVICE" || true
+          xcodebuild build -project ios/CapitalOS.xcodeproj -scheme CapitalOS -destination "id=$DEVICE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+          APP=build/Build/Products/Debug-iphonesimulator/CapitalOS.app
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          mkdir -p shots
+          for theme in dark light; do
+            for tab in overview transactions analytics debts profile newEntry; do
+              xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
+              xcrun simctl launch "$DEVICE" app.capitalos.mobile -uiTab $tab -theme $theme -language ru
+              sleep 6
+              xcrun simctl io "$DEVICE" screenshot "shots/$theme-$tab.png"
+            done
+          done
+          xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
+          xcrun simctl launch "$DEVICE" app.capitalos.mobile -uiTab overview -theme dark -language en
+          sleep 6
+          xcrun simctl io "$DEVICE" screenshot "shots/dark-overview-en.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/

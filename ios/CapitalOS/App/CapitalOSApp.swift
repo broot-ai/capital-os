@@ -65,7 +65,20 @@ struct RootView: View {
             }
         }
         .animation(.smooth(duration: 0.25), value: locked)
-        .onAppear { if settings.biometricLock { locked = true } }
+        .onAppear {
+            if settings.biometricLock { locked = true }
+            #if DEBUG
+            // Для автоматических снимков экрана в CI: -uiTab profile (тема и язык — через -theme / -language).
+            switch UserDefaults.standard.string(forKey: "uiTab") {
+            case "transactions": state.tab = .transactions
+            case "analytics": state.tab = .analytics
+            case "debts": state.tab = .debts
+            case "profile": state.tab = .profile
+            case "newEntry": state.addEntry(hasAccounts: true)
+            default: break
+            }
+            #endif
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background:
