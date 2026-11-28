@@ -1,0 +1,52 @@
+name: iOS
+
+on:
+  push:
+    branches: [main, development, ios-swiftui]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: CapitalCore — тесты ядра
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && swift --version
+      - name: swift test
+        working-directory: ios/CapitalCore
+        run: swift test 2>&1 | tee ../../core-test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-test-log
+          path: core-test.log
+
+  app:
+    name: CapitalOS — сборка приложения
+    runs-on: macos-26
+    if: hashFiles('ios/CapitalOS.xcodeproj/project.pbxproj') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Сборка для симулятора (без подписи)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ios/CapitalOS.xcodeproj \
+            -scheme CapitalOS \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee app-build.log | grep -E "error:|warning: |BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" app-build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-build-log
+          path: app-build.log
