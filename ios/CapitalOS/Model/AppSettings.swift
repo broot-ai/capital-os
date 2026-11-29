@@ -74,13 +74,13 @@ final class AppSettings {
         liveActivities = defaults.object(forKey: "liveActivities") as? Bool ?? true
         let savedTabs = (defaults.string(forKey: "tabs") ?? "").split(separator: ",").compactMap { AppTab(rawValue: String($0)) }
         tabs = AppTab.normalized(savedTabs.isEmpty ? AppTab.defaultTabs : savedTabs)
-        ThemeStore.current = colorTheme
         if let data = defaults.data(forKey: "baseCurrency"),
            let saved = try? JSONDecoder().decode(BaseCurrencySetting.self, from: data), saved.quote.rate > 0 {
             baseCurrency = saved
         } else {
             baseCurrency = BaseCurrencySetting(currency: .EUR, quote: RateQuote(rate: Money.rateOne, date: Money.localDate(), source: "1:1"))
         }
+        ThemeStore.current = colorTheme
     }
 
     // MARK: Язык и форматирование
