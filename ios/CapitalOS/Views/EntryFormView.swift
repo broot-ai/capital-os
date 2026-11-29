@@ -178,6 +178,7 @@ struct EntryFormView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
+            .fittedSheet(minHeight: 360)
             .navigationTitle(settings.tr(original == nil ? "Новая операция" : "Редактирование операции"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

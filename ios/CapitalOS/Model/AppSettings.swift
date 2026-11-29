@@ -5,6 +5,9 @@ import CapitalCore
 @MainActor
 @Observable
 final class AppSettings {
+    /// Один экземпляр на процесс: им пользуются интерфейс, Siri/«Команды» и синхронизация виджетов.
+    static let shared = AppSettings()
+
     enum Language: String, CaseIterable, Identifiable { case system, ru, en; var id: String { rawValue } }
     enum Theme: String, CaseIterable, Identifiable { case system, light, dark; var id: String { rawValue } }
     enum AutoLock: Int, CaseIterable, Identifiable {
@@ -34,6 +37,21 @@ final class AppSettings {
     var reminderDaysBefore: Int { didSet { defaults.set(reminderDaysBefore, forKey: "reminderDaysBefore") } }
     var reminderHour: Int { didSet { defaults.set(reminderHour, forKey: "reminderHour") } }
     var haptics: Bool { didSet { defaults.set(haptics, forKey: "haptics") } }
+    var colorTheme: ColorTheme {
+        didSet {
+            defaults.set(colorTheme.rawValue, forKey: "colorTheme")
+            ThemeStore.current = colorTheme
+        }
+    }
+    /// Параллакс: карточки и фон слегка смещаются при наклоне телефона.
+    var parallax: Bool { didSet { defaults.set(parallax, forKey: "parallax") } }
+    /// Перевернуть телефон экраном вниз — скрыть/показать суммы.
+    var flipToHide: Bool { didSet { defaults.set(flipToHide, forKey: "flipToHide") } }
+    /// Live Activity для ближайших сроков по долгам.
+    var liveActivities: Bool { didSet { defaults.set(liveActivities, forKey: "liveActivities") } }
+    /// Разделы нижнего меню (порядок важен). «Профиль» обязателен — в нём настройки.
+    var tabs: [AppTab] { didSet { defaults.set(tabs.map(\.rawValue).joined(separator: ","), forKey: "tabs") } }
+
     var baseCurrency: BaseCurrencySetting {
         didSet { defaults.set(try? JSONEncoder().encode(baseCurrency), forKey: "baseCurrency") }
     }
@@ -50,6 +68,13 @@ final class AppSettings {
         reminderDaysBefore = defaults.object(forKey: "reminderDaysBefore") as? Int ?? 1
         reminderHour = defaults.object(forKey: "reminderHour") as? Int ?? 9
         haptics = defaults.object(forKey: "haptics") as? Bool ?? true
+        colorTheme = ColorTheme(rawValue: defaults.string(forKey: "colorTheme") ?? "") ?? .amethyst
+        parallax = defaults.object(forKey: "parallax") as? Bool ?? true
+        flipToHide = defaults.object(forKey: "flipToHide") as? Bool ?? true
+        liveActivities = defaults.object(forKey: "liveActivities") as? Bool ?? true
+        let savedTabs = (defaults.string(forKey: "tabs") ?? "").split(separator: ",").compactMap { AppTab(rawValue: String($0)) }
+        tabs = AppTab.normalized(savedTabs.isEmpty ? AppTab.defaultTabs : savedTabs)
+        ThemeStore.current = colorTheme
         if let data = defaults.data(forKey: "baseCurrency"),
            let saved = try? JSONDecoder().decode(BaseCurrencySetting.self, from: data), saved.quote.rate > 0 {
             baseCurrency = saved
@@ -79,14 +104,7 @@ final class AppSettings {
     }
 
     /// Перевод строки интерфейса. Ключ — русский текст (как в веб-версии).
-    func tr(_ text: String) -> String {
-        guard isEnglish else { return text }
-        if let exact = ExtraStrings.en[text] ?? WebStrings.en[text] { return exact }
-        // Как в веб-версии: ключ ищется без пробелов по краям, сами пробелы сохраняются.
-        let key = text.trimmingCharacters(in: .whitespaces)
-        guard let value = ExtraStrings.en[key] ?? WebStrings.en[key] else { return text }
-        return text.replacingOccurrences(of: key, with: value)
-    }
+    func tr(_ text: String) -> String { L10n.tr(text, english: isEnglish) }
 
     /// Деньги. Без `currency` сумма в EUR пересчитывается в основную валюту.
     func money(_ minor: Int, _ currency: Currency? = nil, whole: Bool = false) -> String {

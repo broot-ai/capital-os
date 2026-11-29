@@ -8,6 +8,9 @@ import CapitalCore
 @MainActor
 @Observable
 final class LedgerStore {
+    /// Один экземпляр на процесс: интерфейс и Siri/«Команды» работают с одной и той же книгой.
+    static let shared = LedgerStore()
+
     private(set) var book: Book = .empty
     private(set) var version = 0
     /// Ошибка загрузки (книга повреждена). Сброс при этом остаётся доступен.
@@ -19,10 +22,14 @@ final class LedgerStore {
         if let fileURL {
             self.fileURL = fileURL
         } else {
-            let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-                .appendingPathComponent("CapitalOS", isDirectory: true)
-            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            self.fileURL = dir.appendingPathComponent("book.json")
+            // Книга лежит в общей папке App Group (её читают Siri и виджеты). Файл старой версии переносится.
+            let url = SharedStorage.dataDirectory.appendingPathComponent("book.json")
+            let legacy = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("CapitalOS/book.json")
+            if legacy != url, !FileManager.default.fileExists(atPath: url.path), FileManager.default.fileExists(atPath: legacy.path) {
+                try? FileManager.default.copyItem(at: legacy, to: url)
+            }
+            self.fileURL = url
         }
         load()
     }

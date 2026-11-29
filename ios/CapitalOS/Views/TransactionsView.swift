@@ -57,7 +57,6 @@ struct TransactionsView: View {
             .navigationTitle(settings.tr("Все операции"))
             .searchable(text: $query, prompt: settings.tr("Найти операцию"))
             .toolbar {
-                MainToolbar()
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Picker(settings.tr("Тип операции"), selection: $kind) {
@@ -185,6 +184,7 @@ struct EntryDetailView: View {
                     Button(role: .destructive) { confirmDelete = true } label: { Label(settings.tr("Удалить"), systemImage: "trash") }
                 }
             }
+            .fittedSheet()
             .navigationTitle(Ledger.title(current))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(settings.tr("Закрыть")) { dismiss() } } }
@@ -197,7 +197,6 @@ struct EntryDetailView: View {
                 Button("OK") { error = nil }
             } message: { Text(settings.tr(error ?? "")) }
         }
-        .presentationDetents([.medium, .large])
     }
 
     private func facts(_ e: Entry, _ book: Book) -> [(String, String)] {

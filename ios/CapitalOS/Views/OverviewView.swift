@@ -24,7 +24,7 @@ struct OverviewView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     if let error = store.loadError { LoadErrorBanner(message: error) }
-                    balanceCard(summary)
+                    balanceCard(summary).parallax(7, tilt: true)
                     periodPicker
                     GlassEffectContainer(spacing: 12) {
                         HStack(spacing: 12) {
@@ -34,16 +34,16 @@ struct OverviewView: View {
                                     symbol: "arrow.up.right", color: Palette.expense, caption: settings.tr(Self.captions[period]))
                         }
                     }
-                    NetWorthCard()
-                    accountsCard
-                    upcomingCard
+                    .parallax(4)
+                    NetWorthCard().parallax(3)
+                    accountsCard.parallax(2)
+                    upcomingCard.parallax(2)
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
             .background(AppBackground())
             .navigationTitle(settings.tr("Обзор финансов"))
-            .toolbar { MainToolbar() }
         }
     }
 
@@ -53,10 +53,32 @@ struct OverviewView: View {
                 IconTile(symbol: "wallet.bifold", color: Palette.accent, size: 34)
                 Text(settings.tr("Общий баланс")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                 Spacer()
-                Text(state.space.isEmpty ? settings.tr("Все пространства") : state.space)
-                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Menu {
+                    Picker(settings.tr("Финансовое пространство"), selection: Binding(get: { state.space }, set: {
+                        state.space = $0
+                        state.accountFilter = ""
+                    })) {
+                        Text(settings.tr("Все пространства")).tag("")
+                        ForEach(store.spaces, id: \.self) { Text($0).tag($0) }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(state.space.isEmpty ? settings.tr("Все пространства") : state.space)
+                        Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+                    }
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .glassEffect(.regular.interactive(), in: .capsule)
+                }
+                .foregroundStyle(.secondary)
             }
-            AmountText(text: settings.money(s.cash, whole: true), font: .system(size: 40, weight: .bold, design: .rounded))
+            Button {
+                withAnimation(.smooth) { settings.maskAmounts.toggle() }
+            } label: {
+                AmountText(text: settings.money(s.cash, whole: true), font: .system(size: 40, weight: .bold, design: .rounded))
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(settings.tr("Скрыть или показать суммы"))
             HStack(spacing: 14) {
                 Label { AmountText(text: settings.money(s.net, whole: true), font: .subheadline.weight(.semibold)) } icon: {
                     Image(systemName: "chart.line.uptrend.xyaxis").foregroundStyle(Palette.teal)
@@ -199,51 +221,6 @@ struct LoadErrorBanner: View {
             Label(settings.tr(message), systemImage: "exclamationmark.triangle.fill").foregroundStyle(Palette.danger)
             Text(settings.tr("Данные можно сбросить в профиле.")).font(.caption).foregroundStyle(.secondary)
             Button(settings.tr("Открыть профиль")) { state.tab = .profile }.buttonStyle(.glass)
-        }
-    }
-}
-
-/// Верхняя панель: меню (пространство, счета, быстрые настройки) и кнопка скрытия сумм.
-struct MainToolbar: ToolbarContent {
-    @Environment(AppSettings.self) private var settings
-    @Environment(LedgerStore.self) private var store
-    @Environment(AppState.self) private var state
-
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
-            Menu {
-                Section(settings.tr("Финансовое пространство")) {
-                    Picker(settings.tr("Финансовое пространство"), selection: Binding(get: { state.space }, set: {
-                        state.space = $0
-                        state.accountFilter = ""
-                    })) {
-                        Text(settings.tr("Все пространства")).tag("")
-                        ForEach(store.spaces, id: \.self) { Text($0).tag($0) }
-                    }
-                }
-                Section {
-                    NavigationLink { AccountsView() } label: { Label(settings.tr("Счета и кошельки"), systemImage: "wallet.bifold") }
-                    Button { state.sheet = .newAccount } label: { Label(settings.tr("Новый счёт"), systemImage: "plus.rectangle.on.rectangle") }
-                }
-                Section {
-                    Button { settings.theme = settings.theme == .light ? .dark : .light } label: {
-                        Label(settings.tr("Переключить тему"), systemImage: settings.theme == .light ? "moon" : "sun.max")
-                    }
-                    Button { settings.language = settings.isEnglish ? .ru : .en } label: {
-                        Label(settings.isEnglish ? "Русский" : "English", systemImage: "globe")
-                    }
-                    Button { state.tab = .profile } label: { Label(settings.tr("Настройки профиля"), systemImage: "gearshape") }
-                }
-            } label: {
-                Image(systemName: "line.3.horizontal")
-            }
-            .accessibilityLabel(settings.tr("Открыть меню"))
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-            Button { settings.maskAmounts.toggle() } label: {
-                Image(systemName: settings.maskAmounts ? "eye.slash" : "eye")
-            }
-            .accessibilityLabel(settings.tr("Скрыть или показать суммы"))
         }
     }
 }

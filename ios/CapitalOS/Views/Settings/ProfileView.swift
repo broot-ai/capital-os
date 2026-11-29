@@ -6,10 +6,12 @@ import CapitalCore
 struct ProfileView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(LedgerStore.self) private var store
+    @Environment(AppState.self) private var state
+    @State private var path: [String] = []
 
     var body: some View {
         @Bindable var settings = settings
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section { ProfileHeader() }
                     .listRowBackground(Color.clear)
@@ -32,6 +34,17 @@ struct ProfileView: View {
                         Text(settings.tr("Светлая")).tag(AppSettings.Theme.light)
                         Text(settings.tr("Тёмная")).tag(AppSettings.Theme.dark)
                     } label: { SettingRow(symbol: "circle.lefthalf.filled", color: Palette.blue, title: settings.tr("Тема")) }
+                    NavigationLink(value: "themes") {
+                        SettingRow(symbol: "paintpalette", color: Palette.accent, title: settings.tr("Цветовая тема"),
+                                   value: settings.tr(settings.colorTheme.title))
+                    }
+                    NavigationLink(value: "tabs") {
+                        SettingRow(symbol: "dock.rectangle", color: Palette.teal, title: settings.tr("Нижнее меню"),
+                                   value: "\(settings.tabs.count)")
+                    }
+                    Toggle(isOn: $settings.parallax) {
+                        SettingRow(symbol: "move.3d", color: Palette.blue, title: settings.tr("Эффект параллакса"))
+                    }
                     Picker(selection: $settings.language) {
                         Text(settings.tr("Как в системе")).tag(AppSettings.Language.system)
                         Text("Русский").tag(AppSettings.Language.ru)
@@ -45,6 +58,10 @@ struct ProfileView: View {
                 Section {
                     Toggle(isOn: $settings.maskAmounts) {
                         SettingRow(symbol: "eye.slash", color: Palette.accent, title: settings.tr("Скрыть суммы"))
+                    }
+                    Toggle(isOn: $settings.flipToHide) {
+                        SettingRow(symbol: "iphone.gen3.radiowaves.left.and.right", color: Palette.expense,
+                                   title: settings.tr("Скрывать суммы переворотом экрана вниз"))
                     }
                     Toggle(isOn: Binding(get: { settings.biometricLock }, set: { enable in toggleLock(enable) })) {
                         SettingRow(symbol: Biometrics.symbol, color: Palette.teal, title: settings.tr(lockTitle))
@@ -75,7 +92,25 @@ struct ProfileView: View {
                             ForEach(6..<23) { Text(String(format: "%02d:00", $0)).tag($0) }
                         } label: { SettingRow(symbol: "clock", color: Palette.gold, title: settings.tr("Время напоминания")) }
                     }
-                } header: { Text(settings.tr("Уведомления")) }
+                    Toggle(isOn: $settings.liveActivities) {
+                        SettingRow(symbol: "livephoto", color: Palette.accent, title: settings.tr("Live Activity для сроков"))
+                    }
+                } header: { Text(settings.tr("Уведомления")) } footer: {
+                    Text(settings.tr("Live Activity появляется на экране блокировки и в Dynamic Island за 3 дня до срока долга и показывает остаток и отсчёт времени."))
+                }
+
+                Section(settings.tr("Виджеты, Siri и сканер")) {
+                    NavigationLink(value: "widgets") {
+                        SettingRow(symbol: "square.grid.3x3.square", color: Palette.teal, title: settings.tr("Виджеты"))
+                    }
+                    NavigationLink(value: "siri") {
+                        SettingRow(symbol: "waveform", color: Palette.accent, title: settings.tr("Siri и Команды"))
+                    }
+                    Button { state.sheet = .scanner } label: {
+                        SettingRow(symbol: "text.viewfinder", color: Palette.blue, title: settings.tr("Сканер операций"))
+                    }
+                    .tint(.primary)
+                }
                 .onChange(of: settings.reminderDaysBefore) { reschedule() }
                 .onChange(of: settings.reminderHour) { reschedule() }
 
@@ -98,6 +133,17 @@ struct ProfileView: View {
             .scrollContentBackground(.hidden)
             .background(AppBackground())
             .navigationTitle(settings.tr("Профиль"))
+            .navigationDestination(for: String.self) { screen in
+                switch screen {
+                case "themes": ThemePickerView()
+                case "tabs": TabBarSettingsView()
+                case "widgets": WidgetGalleryView()
+                default: SiriSettingsView()
+                }
+            }
+            .onAppear {
+                if let screen = state.debugScreen { path = [screen]; state.debugScreen = nil }
+            }
         }
     }
 

@@ -77,7 +77,7 @@ jobs:
           xcrun simctl launch "$DEVICE" app.capitalos.mobile -theme dark
           sleep 15
           for theme in dark light; do
-            for tab in overview transactions analytics debts profile newEntry; do
+            for tab in overview transactions analytics debts profile newEntry widgets themes tabs scan; do
               xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
               xcrun simctl launch "$DEVICE" app.capitalos.mobile -uiTab $tab -theme $theme -language ru
               sleep 6

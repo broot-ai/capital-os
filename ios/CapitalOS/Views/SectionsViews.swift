@@ -59,7 +59,6 @@ struct AnalyticsView: View {
             }
             .background(AppBackground())
             .navigationTitle(settings.tr("Аналитика"))
-            .toolbar { MainToolbar() }
         }
     }
 }
@@ -136,7 +135,6 @@ struct DebtsView: View {
             .background(AppBackground())
             .navigationTitle(settings.tr("Долги и займы"))
             .toolbar {
-                MainToolbar()
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { state.addEntry(.borrow, obligation: true, hasAccounts: !book.accounts.isEmpty) } label: {
                         Label(settings.tr("Новый долг"), systemImage: "plus")
@@ -279,6 +277,7 @@ struct AccountFormView: View {
                     RateSection(from: currency, to: .EUR, asOf: Money.localDate(date), input: $rate)
                 }
             }
+            .fittedSheet(minHeight: 360)
             .navigationTitle(settings.tr("Новый счёт"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

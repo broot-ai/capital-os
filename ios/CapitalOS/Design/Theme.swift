@@ -1,41 +1,71 @@
 import SwiftUI
 import UIKit
 
-/// Дизайн-система CAPITAL OS для iOS: цвета веб-версии + Liquid Glass (iOS 26).
-enum Palette {
-    /// Фиолетовый акцент: #b0a1ff (тёмная) / #6046b5 (светлая) — как --accent в веб-версии.
-    static let accent = Color(light: 0x6046B5, dark: 0xB0A1FF)
-    /// Бирюзовый — линия капитала (#54dfb6) и доходы.
-    static let teal = Color(light: 0x16A383, dark: 0x54DFB6)
-    static let income = Color(light: 0x16A383, dark: 0x60D8BC)
-    static let expense = Color(light: 0x7A68E0, dark: 0x9F91FF)
-    static let blue = Color(light: 0x3D7FD6, dark: 0x71A9F3)
-    static let gold = Color(light: 0xB7832F, dark: 0xE5BA78)
-    static let danger = Color(light: 0xC2413A, dark: 0xFF7B72)
-    static let background = Color(light: 0xF4F5F8, dark: 0x0D1014)
-    static let chart: [Color] = [expense, income, blue, gold]
-}
+/// Дизайн-система CAPITAL OS для iOS. Палитра и цветовые темы — Shared/ColorThemes.swift.
 
-extension Color {
-    init(light: UInt32, dark: UInt32) {
-        self.init(UIColor { traits in
-            let v = traits.userInterfaceStyle == .dark ? dark : light
-            return UIColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255,
-                           blue: CGFloat(v & 0xFF) / 255, alpha: 1)
-        })
-    }
-}
-
-/// Фон с мягкими цветными пятнами: стеклу нужно, что преломлять.
+/// Фон с мягкими цветными пятнами: стеклу нужно, что преломлять. Пятна смещаются при наклоне (параллакс).
 struct AppBackground: View {
     var body: some View {
         ZStack {
             Palette.background
             Circle().fill(Palette.accent.opacity(0.28)).frame(width: 420).blur(radius: 120).offset(x: -150, y: -330)
+                .parallax(-26)
             Circle().fill(Palette.teal.opacity(0.20)).frame(width: 380).blur(radius: 120).offset(x: 170, y: -60)
+                .parallax(-18)
             Circle().fill(Palette.blue.opacity(0.14)).frame(width: 360).blur(radius: 130).offset(x: -120, y: 380)
+                .parallax(-12)
         }
         .ignoresSafeArea()
+    }
+}
+
+/// Параллакс: смещение по наклону телефона. depth > 0 — элемент «ближе» (движется по наклону),
+/// depth < 0 — «дальше» (против наклона). Отключается настройкой и «Уменьшением движения».
+struct ParallaxModifier: ViewModifier {
+    @Environment(AppSettings.self) private var settings
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let depth: CGFloat
+    let tilt: Bool
+
+    func body(content: Content) -> some View {
+        if settings.parallax && !reduceMotion {
+            let m = MotionManager.shared
+            content
+                .offset(x: CGFloat(m.x) * depth, y: CGFloat(m.y) * depth * 0.6)
+                .rotation3DEffect(.degrees(tilt ? m.x * 4 : 0), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
+                .rotation3DEffect(.degrees(tilt ? -m.y * 3 : 0), axis: (x: 1, y: 0, z: 0), perspective: 0.6)
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func parallax(_ depth: CGFloat, tilt: Bool = false) -> some View { modifier(ParallaxModifier(depth: depth, tilt: tilt)) }
+
+    /// Шторка по высоте содержимого: открывается ровно настолько, сколько занимает контент
+    /// (но не выше экрана), и может быть растянута до полной высоты.
+    func fittedSheet(minHeight: CGFloat = 220) -> some View { modifier(FittedSheet(minHeight: minHeight)) }
+}
+
+struct FittedSheet: ViewModifier {
+    let minHeight: CGFloat
+    @State private var height: CGFloat = 420
+    @State private var detent: PresentationDetent = .height(420)
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: CGFloat.self) { geo in
+                geo.contentSize.height + geo.contentInsets.top + geo.contentInsets.bottom
+            } action: { _, new in
+                let fitted = max(minHeight, ceil(new))
+                guard abs(fitted - height) > 1 else { return }
+                let wasFitted = detent != .large
+                height = fitted
+                if wasFitted { detent = .height(fitted) }
+            }
+            .presentationDetents([.height(height), .large], selection: $detent)
+            .presentationDragIndicator(.visible)
     }
 }
 
