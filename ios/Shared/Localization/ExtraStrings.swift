@@ -5,6 +5,8 @@ enum ExtraStrings {
         "Данные защищены": "Your data is protected",
         "Разблокировать": "Unlock",
         "Сразу": "Immediately",
+        "Показать ещё": "Show more",
+        "Показано": "Shown",
         "Через 1 минуту": "After 1 minute",
         "Через 5 минут": "After 5 minutes",
         "Через 15 минут": "After 15 minutes",

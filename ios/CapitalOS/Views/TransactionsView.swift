@@ -10,6 +10,9 @@ struct TransactionsView: View {
     @State private var kind: EntryKind?
     @State private var pendingDelete: Entry?
     @State private var error: String?
+    /// Сколько операций показано: список догружается кнопкой «Показать ещё», а не целиком.
+    @State private var limit = TransactionsView.pageSize
+    static let pageSize = 30
 
     private var filtered: [Entry] {
         store.entries(in: state.space).filter { e in
@@ -22,7 +25,14 @@ struct TransactionsView: View {
 
     var body: some View {
         @Bindable var state = state
-        let groups = Dictionary(grouping: filtered, by: Ledger.bookedDate).sorted { $0.key > $1.key }
+        let all = filtered.enumerated()
+            .sorted { (a, b) in
+                let da = Ledger.bookedDate(a.element), db = Ledger.bookedDate(b.element)
+                return da != db ? da > db : a.offset < b.offset
+            }
+            .map(\.element)
+        let shown = Array(all.prefix(limit))
+        let groups = Dictionary(grouping: shown, by: Ledger.bookedDate).sorted { $0.key > $1.key }
         NavigationStack {
             List {
                 if !state.accountFilter.isEmpty, let account = store.book.account(state.accountFilter) {
@@ -51,13 +61,37 @@ struct TransactionsView: View {
                         }
                     }
                 }
+                if all.count > shown.count {
+                    Section {
+                        Button {
+                            withAnimation(.smooth) { limit += Self.pageSize }
+                        } label: {
+                            VStack(spacing: 4) {
+                                Label(settings.tr("Показать ещё"), systemImage: "chevron.down")
+                                    .font(.body.weight(.semibold))
+                                Text(settings.tr("Показано") + " \(shown.count) / \(all.count)")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.glass)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                }
             }
             .tabBarClearance()
             .scrollContentBackground(.hidden)
             .background(AppBackground())
             .navigationTitle(settings.tr("Все операции"))
             .searchable(text: $query, prompt: settings.tr("Найти операцию"))
+            .onChange(of: query) { limit = Self.pageSize }
+            .onChange(of: kind) { limit = Self.pageSize }
+            .onChange(of: state.accountFilter) { limit = Self.pageSize }
+            .onChange(of: state.space) { limit = Self.pageSize }
             .toolbar {
+                MainToolbar()
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Picker(settings.tr("Тип операции"), selection: $kind) {

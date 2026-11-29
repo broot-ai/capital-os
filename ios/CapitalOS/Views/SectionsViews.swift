@@ -60,6 +60,7 @@ struct AnalyticsView: View {
             .tabBarClearance()
             .background(AppBackground())
             .navigationTitle(settings.tr("Аналитика"))
+            .toolbar { MainToolbar() }
         }
     }
 }
@@ -137,6 +138,7 @@ struct DebtsView: View {
             .background(AppBackground())
             .navigationTitle(settings.tr("Долги и займы"))
             .toolbar {
+                MainToolbar()
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { state.addEntry(.borrow, obligation: true, hasAccounts: !book.accounts.isEmpty) } label: {
                         Label(settings.tr("Новый долг"), systemImage: "plus")

@@ -45,6 +45,7 @@ struct OverviewView: View {
             .tabBarClearance()
             .background(AppBackground())
             .navigationTitle(settings.tr("Обзор финансов"))
+            .toolbar { MainToolbar() }
         }
     }
 
@@ -73,13 +74,7 @@ struct OverviewView: View {
                 }
                 .foregroundStyle(.secondary)
             }
-            Button {
-                withAnimation(.smooth) { settings.maskAmounts.toggle() }
-            } label: {
-                AmountText(text: settings.money(s.cash, whole: true), font: .system(size: 40, weight: .bold, design: .rounded))
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint(settings.tr("Скрыть или показать суммы"))
+            AmountText(text: settings.money(s.cash, whole: true), font: .system(size: 40, weight: .bold, design: .rounded))
             HStack(spacing: 14) {
                 Label { AmountText(text: settings.money(s.net, whole: true), font: .subheadline.weight(.semibold)) } icon: {
                     Image(systemName: "chart.line.uptrend.xyaxis").foregroundStyle(Palette.teal)
@@ -222,6 +217,56 @@ struct LoadErrorBanner: View {
             Label(settings.tr(message), systemImage: "exclamationmark.triangle.fill").foregroundStyle(Palette.danger)
             Text(settings.tr("Данные можно сбросить в профиле.")).font(.caption).foregroundStyle(.secondary)
             Button(settings.tr("Открыть профиль")) { state.tab = .profile }.buttonStyle(.glass)
+        }
+    }
+}
+
+/// Верхняя панель разделов: меню слева (пространство, счета, сканер, тема, язык, настройки)
+/// и кнопка скрытия сумм справа.
+struct MainToolbar: ToolbarContent {
+    @Environment(AppSettings.self) private var settings
+    @Environment(LedgerStore.self) private var store
+    @Environment(AppState.self) private var state
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Menu {
+                Section(settings.tr("Финансовое пространство")) {
+                    Picker(settings.tr("Финансовое пространство"), selection: Binding(get: { state.space }, set: {
+                        state.space = $0
+                        state.accountFilter = ""
+                    })) {
+                        Text(settings.tr("Все пространства")).tag("")
+                        ForEach(store.spaces, id: \.self) { Text($0).tag($0) }
+                    }
+                }
+                Section {
+                    NavigationLink { AccountsView() } label: { Label(settings.tr("Счета и кошельки"), systemImage: "wallet.bifold") }
+                    Button { state.sheet = .newAccount } label: { Label(settings.tr("Новый счёт"), systemImage: "plus.rectangle.on.rectangle") }
+                    Button { state.sheet = .scanner } label: { Label(settings.tr("Сканер операций"), systemImage: "text.viewfinder") }
+                }
+                Section {
+                    Button { settings.theme = settings.theme == .light ? .dark : .light } label: {
+                        Label(settings.tr("Переключить тему"), systemImage: settings.theme == .light ? "moon" : "sun.max")
+                    }
+                    Button { settings.language = settings.isEnglish ? .ru : .en } label: {
+                        Label(settings.isEnglish ? "Русский" : "English", systemImage: "globe")
+                    }
+                    Button { state.tab = .profile } label: { Label(settings.tr("Настройки профиля"), systemImage: "gearshape") }
+                }
+            } label: {
+                Image(systemName: "line.3.horizontal")
+            }
+            .accessibilityLabel(settings.tr("Открыть меню"))
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button {
+                withAnimation(.smooth) { settings.maskAmounts.toggle() }
+            } label: {
+                Image(systemName: settings.maskAmounts ? "eye.slash" : "eye")
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .accessibilityLabel(settings.tr("Скрыть или показать суммы"))
         }
     }
 }
