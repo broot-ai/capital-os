@@ -32,6 +32,7 @@ struct RootView: View {
     @State private var backgroundedAt: Date?
     @State private var visited: Set<AppTab> = [.overview]
     @State private var flipCount = 0
+    @State private var barHeight: CGFloat = 96
 
     var body: some View {
         @Bindable var state = state
@@ -46,13 +47,17 @@ struct RootView: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
+            // FIX(iOS-нижнее меню): меню лежит поверх контента, а прокрутка получает явный отступ
+            // снизу на его измеренную высоту — иначе последняя карточка уходила под меню на iPhone.
+            .environment(\.tabBarClearance, barHeight + 16)
+            .overlay(alignment: .bottom) {
                 VStack(spacing: 10) {
                     if state.tab == .transactions { AddEntryButton() }
                     GlassTabBar()
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 4)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { barHeight = $0 }
                 .animation(.smooth(duration: 0.25), value: state.tab)
             }
             .sheet(item: $state.sheet) { sheet in

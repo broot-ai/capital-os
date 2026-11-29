@@ -52,6 +52,7 @@ struct TransactionsView: View {
                     }
                 }
             }
+            .tabBarClearance()
             .scrollContentBackground(.hidden)
             .background(AppBackground())
             .navigationTitle(settings.tr("Все операции"))

@@ -41,6 +41,7 @@ struct ThemePickerView: View {
             }
             .padding(16)
         }
+        .tabBarClearance()
         .background(AppBackground())
         .navigationTitle(settings.tr("Цветовая тема"))
     }
@@ -97,6 +98,7 @@ struct TabBarSettingsView: View {
                 Button(settings.tr("Вернуть по умолчанию")) { settings.tabs = AppTab.defaultTabs }
             }
         }
+        .tabBarClearance()
         .environment(\.editMode, .constant(.active))
         .scrollContentBackground(.hidden)
         .background(AppBackground())
@@ -169,6 +171,7 @@ struct WidgetGalleryView: View {
             }
             .padding(16)
         }
+        .tabBarClearance()
         .background(AppBackground())
         .navigationTitle(settings.tr("Виджеты"))
     }
@@ -245,6 +248,7 @@ struct SiriSettingsView: View {
                     .font(.subheadline)
             } header: { Text(settings.tr("Связки с другими приложениями")) }
         }
+        .tabBarClearance()
         .scrollContentBackground(.hidden)
         .background(AppBackground())
         .navigationTitle(settings.tr("Siri и Команды"))

@@ -42,6 +42,7 @@ struct OverviewView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
+            .tabBarClearance()
             .background(AppBackground())
             .navigationTitle(settings.tr("Обзор финансов"))
         }

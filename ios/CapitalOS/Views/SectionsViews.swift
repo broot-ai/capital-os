@@ -57,6 +57,7 @@ struct AnalyticsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
+            .tabBarClearance()
             .background(AppBackground())
             .navigationTitle(settings.tr("Аналитика"))
         }
@@ -132,6 +133,7 @@ struct DebtsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
+            .tabBarClearance()
             .background(AppBackground())
             .navigationTitle(settings.tr("Долги и займы"))
             .toolbar {
@@ -221,6 +223,7 @@ struct AccountsView: View {
                 }
             }
         }
+        .tabBarClearance()
         .scrollContentBackground(.hidden)
         .background(AppBackground())
         .navigationTitle(settings.tr("Счета и остатки"))

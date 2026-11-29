@@ -130,6 +130,7 @@ struct ProfileView: View {
                     }
                 }
             }
+            .tabBarClearance()
             .scrollContentBackground(.hidden)
             .background(AppBackground())
             .navigationTitle(settings.tr("Профиль"))
@@ -349,6 +350,7 @@ struct BaseCurrencyView: View {
             }
             .listRowBackground(Color.clear)
         }
+        .tabBarClearance()
         .navigationTitle(settings.tr("Основная валюта"))
         .onAppear {
             currency = settings.baseCurrency.currency

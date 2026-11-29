@@ -40,7 +40,24 @@ struct ParallaxModifier: ViewModifier {
     }
 }
 
+extension EnvironmentValues {
+    /// Высота нижнего меню с запасом: столько места оставляет внизу прокрутка разделов.
+    @Entry var tabBarClearance: CGFloat = 0
+}
+
+/// Отступ снизу у прокрутки раздела, чтобы последний элемент поднимался выше нижнего меню.
+struct TabBarClearance: ViewModifier {
+    @Environment(\.tabBarClearance) private var clearance
+    func body(content: Content) -> some View {
+        content
+            .contentMargins(.bottom, clearance, for: .scrollContent)
+            .contentMargins(.bottom, clearance, for: .scrollIndicators)
+    }
+}
+
 extension View {
+    func tabBarClearance() -> some View { modifier(TabBarClearance()) }
+
     func parallax(_ depth: CGFloat, tilt: Bool = false) -> some View { modifier(ParallaxModifier(depth: depth, tilt: tilt)) }
 
     /// Шторка по высоте содержимого: открывается ровно настолько, сколько занимает контент
