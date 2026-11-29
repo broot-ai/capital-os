@@ -74,6 +74,8 @@ struct ScannerView: View {
                     Text(settings.tr("Камера недоступна. Выберите скриншот или вставьте текст.")).multilineTextAlignment(.center)
                         .foregroundStyle(.secondary).padding(.horizontal, 32)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.bottom, 160)
             }
             VStack(spacing: 12) {
                 HStack(spacing: 8) {

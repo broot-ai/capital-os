@@ -40,7 +40,9 @@ enum QuickEntryService {
     /// Собрать операцию (с курсом, если валюта отличается от валюты счёта) и сохранить.
     @discardableResult
     static func add(_ draft: Draft, account: Account, target: Account? = nil, received: Int? = nil,
-                    store: LedgerStore = .shared, settings: AppSettings = .shared) async throws -> Entry {
+                    store: LedgerStore? = nil, settings: AppSettings? = nil) async throws -> Entry {
+        let store = store ?? .shared
+        let settings = settings ?? .shared
         let currency = draft.currency ?? account.currency
         let date = min(draft.date, Date())
         let booked = Money.localDate(date)
