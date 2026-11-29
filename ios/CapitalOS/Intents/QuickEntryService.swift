@@ -23,7 +23,7 @@ enum QuickEntryService {
     }
 
     /// Сумма из Siri/«Команд» (Double) → минимальные единицы без ошибок округления.
-    static func minor(_ value: Double) throws -> Int {
+    nonisolated static func minor(_ value: Double) throws -> Int {
         try Money.parseMinor(String(format: "%.2f", abs(value)))
     }
 
