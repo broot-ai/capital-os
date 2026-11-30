@@ -87,8 +87,8 @@ enum Palette {
     static let danger = Color(light: 0xC2413A, dark: 0xFF7B72)
     /// Фон как у системных приложений iOS: светлый systemGroupedBackground и мягкий
     /// тёмный (не чисто чёрный — меньше режет глаза рядом с яркими цифрами).
-    static let background = Color(light: 0xF2F2F7, dark: 0x111114)
-    static let backgroundBottom = Color(light: 0xEBEBF0, dark: 0x0A0A0C)
+    static let background = Color(light: 0xF5F5F9, dark: 0x111114)
+    static let backgroundBottom = Color(light: 0xEEEEF3, dark: 0x0A0A0C)
     static var chart: [Color] { [accent, income, blue, gold] }
 }
 

@@ -38,6 +38,7 @@ struct ThemePickerView: View {
                     }
                 }
                 .padding(.vertical, 20).padding(.horizontal, 12)
+                .lightSurface(radius: 26)
                 .glassEffect(.regular, in: .rect(cornerRadius: 26))
                 Text(settings.tr("Цвета тем — системные цвета iOS. Светлый или тёмный вид выбирается в настройке «Тема»."))
                     .font(.footnote).foregroundStyle(.secondary)

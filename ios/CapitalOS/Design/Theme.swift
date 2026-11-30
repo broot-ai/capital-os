@@ -11,7 +11,7 @@ struct AppBackground: View {
         ZStack {
             LinearGradient(colors: [Palette.background, Palette.backgroundBottom], startPoint: .top, endPoint: .bottom)
             Ellipse()
-                .fill(Palette.accent.opacity(scheme == .dark ? 0.12 : 0.08))
+                .fill(Palette.accent.opacity(scheme == .dark ? 0.12 : 0.05))
                 .frame(width: 520, height: 360)
                 .blur(radius: 140)
                 .offset(y: -360)
@@ -94,13 +94,38 @@ struct GlassCard<Content: View>: View {
     var radius: CGFloat = 26
     var tint: Color? = nil
     @ViewBuilder var content: Content
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) { content }
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassEffect(tint.map { Glass.regular.tint($0.opacity(0.18)) } ?? .regular, in: .rect(cornerRadius: radius))
+            .lightSurface(radius: radius)
+            .glassEffect(tint.map { Glass.regular.tint($0.opacity(scheme == .dark ? 0.18 : 0.08)) } ?? .regular,
+                         in: .rect(cornerRadius: radius))
     }
+}
+
+/// В светлом виде стекло на светло-сером фоне выглядит мутным, поэтому под ним — почти белая
+/// подложка и мягкая тень, как у карточек системных приложений iOS. В тёмном виде ничего не меняется.
+struct LightSurface: ViewModifier {
+    var radius: CGFloat
+    @Environment(\.colorScheme) private var scheme
+    func body(content: Content) -> some View {
+        if scheme == .light {
+            content.background {
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(.white.opacity(0.78))
+                    .shadow(color: .black.opacity(0.05), radius: 14, y: 5)
+            }
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func lightSurface(radius: CGFloat) -> some View { modifier(LightSurface(radius: radius)) }
 }
 
 /// Цветная плитка с иконкой (как .tile в веб-версии).

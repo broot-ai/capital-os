@@ -208,6 +208,7 @@ struct ProfileHeader: View {
             }
         }
         .padding(18)
+        .lightSurface(radius: 28)
         .glassEffect(.regular.tint(Palette.accent.opacity(0.12)), in: .rect(cornerRadius: 28))
         .padding(.vertical, 6)
     }
@@ -219,6 +220,7 @@ struct ProfileHeader: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
+        .lightSurface(radius: 16)
         .glassEffect(.regular, in: .rect(cornerRadius: 16))
     }
 }

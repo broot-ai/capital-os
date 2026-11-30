@@ -182,6 +182,7 @@ struct KPITile: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .lightSurface(radius: 22)
         .glassEffect(.regular, in: .rect(cornerRadius: 22))
     }
 }
