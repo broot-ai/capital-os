@@ -1,0 +1,153 @@
+name: iOS
+
+on:
+  push:
+    branches: [main, development, ios-swiftui]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: CapitalCore — тесты ядра
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && swift --version
+      - name: swift test
+        working-directory: ios/CapitalCore
+        run: swift test 2>&1 | tee ../../core-test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-test-log
+          path: core-test.log
+
+  app:
+    name: CapitalOS — сборка приложения
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Переводы интерфейса
+        run: node scripts/check-ios-strings.mjs
+      - name: Сборка для симулятора (без подписи)
+        run: |
+          if [ ! -f ios/CapitalOS.xcodeproj/project.pbxproj ]; then echo "Проекта приложения ещё нет"; exit 0; fi
+          xcodebuild build \
+            -project ios/CapitalOS.xcodeproj \
+            -scheme CapitalOS \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee app-build.log | grep -E "error:|warning: |BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" app-build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          if-no-files-found: ignore
+          name: app-build-log
+          path: app-build.log
+
+  screenshots:
+    name: Снимки экрана (симулятор)
+    runs-on: macos-26
+    needs: app
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка и запуск в симуляторе
+        run: |
+          set -e
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          [ -z "$DEVICE" ] && DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "device $DEVICE"
+          xcrun simctl boot "$DEVICE" || true
+          xcodebuild build -project ios/CapitalOS.xcodeproj -scheme CapitalOS -destination "id=$DEVICE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+          APP=build/Build/Products/Debug-iphonesimulator/CapitalOS.app
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          mkdir -p shots
+          # Пробный запуск: первый старт на холодном симуляторе дольше, иначе первый снимок пустой.
+          xcrun simctl launch "$DEVICE" app.capitalos.mobile -theme dark
+          sleep 25
+          xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
+          xcrun simctl launch "$DEVICE" app.capitalos.mobile -theme dark
+          sleep 10
+          for theme in dark light; do
+            for tab in overview transactions analytics debts profile newEntry widgets themes tabs scan; do
+              xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
+              xcrun simctl launch "$DEVICE" app.capitalos.mobile -uiTab $tab -theme $theme -language ru
+              sleep 9
+              xcrun simctl io "$DEVICE" screenshot "shots/$theme-$tab.png"
+            done
+          done
+          xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
+          xcrun simctl launch "$DEVICE" app.capitalos.mobile -uiTab overview -theme dark -language en
+          sleep 6
+          xcrun simctl io "$DEVICE" screenshot "shots/dark-overview-en.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
+      - name: Сохранить снимки в ветку ci-screenshots
+        if: github.event_name != 'pull_request'
+        run: |
+          sips -Z 1100 shots/*.png >/dev/null
+          mv shots /tmp/shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin ci-screenshots 2>/dev/null; then
+            git checkout -B ci-screenshots FETCH_HEAD
+          else
+            git checkout --orphan ci-screenshots
+            git rm -rf -q .
+          fi
+          rm -rf screens && mkdir screens && cp /tmp/shots/*.png screens/
+          git add screens
+          git commit -q -m "Screenshots for ${GITHUB_SHA::7}" || exit 0
+          git push origin ci-screenshots
+
+  ipa:
+    name: IPA (неподписанный, для Sideloadly/AltStore)
+    runs-on: macos-26
+    needs: app
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Архив Release для iPhone без подписи
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project ios/CapitalOS.xcodeproj -scheme CapitalOS -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/CapitalOS.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -quiet
+          mkdir -p ipa/Payload
+          cp -R build/CapitalOS.xcarchive/Products/Applications/CapitalOS.app ipa/Payload/
+          (cd ipa && zip -qry ../CapitalOS-unsigned.ipa Payload)
+          ls -la CapitalOS-unsigned.ipa
+          plutil -p ipa/Payload/CapitalOS.app/Info.plist | grep -E "CFBundle(ShortVersionString|Version|Identifier)|MinimumOSVersion"
+          lipo -info ipa/Payload/CapitalOS.app/CapitalOS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CapitalOS-unsigned-ipa
+          path: CapitalOS-unsigned.ipa
+      - name: Сохранить IPA в ветку ci-builds
+        if: github.event_name != 'pull_request'
+        run: |
+          mv CapitalOS-unsigned.ipa /tmp/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin ci-builds 2>/dev/null; then git checkout -B ci-builds FETCH_HEAD; else git checkout --orphan ci-builds; git rm -rf -q .; fi
+          rm -rf ipa build; cp /tmp/CapitalOS-unsigned.ipa .
+          git add CapitalOS-unsigned.ipa
+          git commit -q -m "IPA for ${GITHUB_SHA::7} (build ${{ github.run_number }})" || exit 0
+          git push origin ci-builds
