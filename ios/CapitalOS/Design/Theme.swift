@@ -3,17 +3,19 @@ import UIKit
 
 /// Дизайн-система CAPITAL OS для iOS. Палитра и цветовые темы — Shared/ColorThemes.swift.
 
-/// Фон с мягкими цветными пятнами: стеклу нужно, что преломлять. Пятна смещаются при наклоне (параллакс).
+/// Спокойный фон в стиле iOS: системный серый с едва заметным вертикальным переходом
+/// и одним мягким отсветом цвета темы сверху — стеклу есть что преломлять, но глаза не устают.
 struct AppBackground: View {
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         ZStack {
-            Palette.background
-            Circle().fill(Palette.accent.opacity(0.28)).frame(width: 420).blur(radius: 120).offset(x: -150, y: -330)
-                .parallax(-26)
-            Circle().fill(Palette.teal.opacity(0.20)).frame(width: 380).blur(radius: 120).offset(x: 170, y: -60)
-                .parallax(-18)
-            Circle().fill(Palette.blue.opacity(0.14)).frame(width: 360).blur(radius: 130).offset(x: -120, y: 380)
-                .parallax(-12)
+            LinearGradient(colors: [Palette.background, Palette.backgroundBottom], startPoint: .top, endPoint: .bottom)
+            Ellipse()
+                .fill(Palette.accent.opacity(scheme == .dark ? 0.12 : 0.08))
+                .frame(width: 520, height: 360)
+                .blur(radius: 140)
+                .offset(y: -360)
+                .parallax(-14)
         }
         .ignoresSafeArea()
     }

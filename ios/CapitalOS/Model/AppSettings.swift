@@ -68,7 +68,7 @@ final class AppSettings {
         reminderDaysBefore = defaults.object(forKey: "reminderDaysBefore") as? Int ?? 1
         reminderHour = defaults.object(forKey: "reminderHour") as? Int ?? 9
         haptics = defaults.object(forKey: "haptics") as? Bool ?? true
-        colorTheme = ColorTheme(rawValue: defaults.string(forKey: "colorTheme") ?? "") ?? .amethyst
+        colorTheme = ColorTheme(stored: defaults.string(forKey: "colorTheme"))
         parallax = defaults.object(forKey: "parallax") as? Bool ?? true
         flipToHide = defaults.object(forKey: "flipToHide") as? Bool ?? true
         liveActivities = defaults.object(forKey: "liveActivities") as? Bool ?? true

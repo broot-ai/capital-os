@@ -47,7 +47,7 @@ struct SnapshotProvider: TimelineProvider {
 
     static func current() -> WidgetSnapshot {
         let s = SharedStorage.loadSnapshot() ?? .placeholder
-        ThemeStore.current = ColorTheme(rawValue: s.themeID) ?? .amethyst
+        ThemeStore.current = ColorTheme(stored: s.themeID)
         return s
     }
 

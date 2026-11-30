@@ -3,41 +3,45 @@ import SwiftUI
 import WidgetKit
 import CapitalCore
 
-/// Цветовые темы: сетка стеклянных образцов.
+/// Цветовые темы: круглые образцы системных цветов, как выбор цвета в настройках iPhone.
 struct ThemePickerView: View {
     @Environment(AppSettings.self) private var settings
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
-                ForEach(ColorTheme.allCases) { theme in
-                    let c = theme.colors
-                    Button {
-                        withAnimation(.smooth) { settings.colorTheme = theme }
-                    } label: {
-                        VStack(alignment: .leading, spacing: 12) {
-                            ZStack {
-                                Circle().fill(Color(light: c.accent.0, dark: c.accent.1)).frame(width: 58).offset(x: -18, y: -6)
-                                Circle().fill(Color(light: c.second.0, dark: c.second.1)).frame(width: 44).offset(x: 20, y: 10)
-                                Circle().fill(Color(light: c.third.0, dark: c.third.1)).frame(width: 30).offset(x: 30, y: -20)
-                            }
-                            .frame(maxWidth: .infinity, minHeight: 84)
-                            .blur(radius: 0.5)
-                            HStack {
-                                Text(settings.tr(theme.title)).font(.subheadline.weight(.semibold))
-                                Spacer()
-                                if settings.colorTheme == theme {
-                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color(light: c.accent.0, dark: c.accent.1))
+            VStack(spacing: 16) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 18) {
+                    ForEach(ColorTheme.allCases) { theme in
+                        let c = theme.colors.accent
+                        let color = Color(light: c.0, dark: c.1)
+                        let selected = settings.colorTheme == theme
+                        Button {
+                            withAnimation(.smooth) { settings.colorTheme = theme }
+                        } label: {
+                            VStack(spacing: 8) {
+                                ZStack {
+                                    Circle().fill(color.gradient).frame(width: 46, height: 46)
+                                    if selected {
+                                        Circle().strokeBorder(color, lineWidth: 2.5).frame(width: 58, height: 58)
+                                        Image(systemName: "checkmark").font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
+                                    }
                                 }
+                                .frame(width: 60, height: 60)
+                                Text(settings.tr(theme.title))
+                                    .font(.caption.weight(selected ? .semibold : .regular))
+                                    .foregroundStyle(selected ? .primary : .secondary)
+                                    .lineLimit(1).minimumScaleFactor(0.8)
                             }
                         }
-                        .padding(14)
-                        .glassEffect(settings.colorTheme == theme
-                                     ? Glass.regular.tint(Color(light: c.accent.0, dark: c.accent.1).opacity(0.25)).interactive()
-                                     : Glass.regular.interactive(), in: .rect(cornerRadius: 24))
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
                     }
-                    .buttonStyle(.plain)
                 }
+                .padding(.vertical, 20).padding(.horizontal, 12)
+                .glassEffect(.regular, in: .rect(cornerRadius: 26))
+                Text(settings.tr("Цвета тем — системные цвета iOS. Светлый или тёмный вид выбирается в настройке «Тема»."))
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 6)
             }
             .padding(16)
         }

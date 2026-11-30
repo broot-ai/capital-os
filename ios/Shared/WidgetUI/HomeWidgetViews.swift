@@ -10,8 +10,8 @@ struct WidgetBackdrop: View {
     var body: some View {
         ZStack {
             Palette.background
-            LinearGradient(colors: [Palette.accent.opacity(0.30), Palette.teal.opacity(0.10), .clear],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [Palette.accent.opacity(0.14), .clear],
+                           startPoint: .topLeading, endPoint: .center)
         }
     }
 }

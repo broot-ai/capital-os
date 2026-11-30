@@ -89,7 +89,7 @@ struct WidgetSnapshot: Codable, Equatable {
     }
 
     static let placeholder = WidgetSnapshot(
-        generatedAt: Date(), currency: "EUR", english: false, masked: false, themeID: ColorTheme.amethyst.rawValue,
+        generatedAt: Date(), currency: "EUR", english: false, masked: false, themeID: ColorTheme.purple.rawValue,
         balance: 9_282_600, net: 9_042_600, income: 1_125_000, expense: 293_400, netChange: 1_240_000, savings: 73.9,
         series: [7_800_000, 7_850_000, 7_900_000, 7_880_000, 8_000_000, 8_050_000, 8_100_000, 8_150_000, 8_200_000,
                  8_280_000, 8_300_000, 8_400_000, 8_500_000, 8_600_000, 8_900_000, 9_042_600],
