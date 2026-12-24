@@ -15,7 +15,8 @@ concurrency:
 jobs:
   record:
     name: Запись демо-тура
-    runs-on: macos-26
+    # ARM-машины macOS у GitHub часто перегружены — запись идёт на Intel-пуле.
+    runs-on: macos-15-intel
     permissions:
       contents: write
     steps:
@@ -23,6 +24,11 @@ jobs:
       - name: Симулятор и сборка
         run: |
           set -e
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$XC" ] && sudo xcode-select -s "$XC"
+          xcodebuild -version
+          xcrun simctl list runtimes
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
           [ -z "$DEVICE" ] && DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
