@@ -1,0 +1,200 @@
+    t =   252.82s     Check for interrupting elements affecting Window
+    t =   253.35s     Synthesize event
+    t =   253.76s     Wait for app.capitalos.mobile to idle
+DEMO|1798120036.956|mark|0.0|0.0|0.0|0.0|debts
+    t =   257.55s Waiting 6.0s for "Долги" Button to exist
+    t =   258.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Долги" Button`
+    t =   258.57s         Checking existence of `"Долги" Button`
+    t =   258.63s Find the "Долги" Button
+    t =   258.72s Checking existence of `"Долги" Button`
+    t =   258.79s Find the "Долги" Button
+DEMO|1798120038.288|tap|274.2|802.5|71.0|55.7|Вкладка «Долги»
+    t =   258.88s Tap "Долги" Button
+    t =   258.88s     Wait for app.capitalos.mobile to idle
+    t =   258.89s     Find the "Долги" Button
+    t =   258.96s     Check for interrupting elements affecting "Долги" Button
+    t =   259.47s     Synthesize event
+    t =   259.80s     Wait for app.capitalos.mobile to idle
+DEMO|1798120043.340|mark|0.0|0.0|0.0|0.0|themes
+    t =   263.93s Waiting 6.0s for "Профиль" Button to exist
+    t =   264.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Профиль" Button`
+    t =   264.94s         Checking existence of `"Профиль" Button`
+    t =   264.99s Find the "Профиль" Button
+    t =   265.08s Checking existence of `"Профиль" Button`
+    t =   265.18s Find the "Профиль" Button
+DEMO|1798120044.681|tap|347.3|802.7|71.3|54.0|Вкладка «Профиль»
+    t =   265.27s Tap "Профиль" Button
+    t =   265.27s     Wait for app.capitalos.mobile to idle
+    t =   265.28s     Find the "Профиль" Button
+    t =   265.36s     Check for interrupting elements affecting "Профиль" Button
+    t =   265.95s     Synthesize event
+    t =   266.33s     Wait for app.capitalos.mobile to idle
+    t =   270.40s Waiting 6.0s for Button (First Match) to exist
+    t =   271.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   271.40s         Checking existence of `Button (First Match)`
+    t =   273.52s Find the Button (First Match)
+    t =   275.52s Checking existence of `"Цветовая тема, Фиолетовый" Button`
+    t =   277.31s Find the "Цветовая тема, Фиолетовый" Button
+DEMO|1798120058.709|tap|201.0|671.3|370.0|58.0|Цветовая тема
+    t =   279.32s Tap "Цветовая тема, Фиолетовый" Button
+    t =   279.32s     Wait for app.capitalos.mobile to idle
+    t =   279.33s     Find the "Цветовая тема, Фиолетовый" Button
+    t =   281.47s     Check for interrupting elements affecting "Цветовая тема, Фиолетовый" Button
+    t =   282.12s     Synthesize event
+    t =   282.44s     Wait for app.capitalos.mobile to idle
+    t =   285.46s Waiting 6.0s for "Синий" Button to exist
+    t =   286.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Синий" Button`
+    t =   286.50s         Checking existence of `"Синий" Button`
+    t =   287.71s Find the "Синий" Button
+    t =   288.82s Checking existence of `"Синий" Button`
+    t =   289.74s Find the "Синий" Button
+DEMO|1798120070.032|tap|68.3|248.7|46.0|75.3|Тема: Синий
+    t =   290.62s Tap "Синий" Button
+    t =   290.62s     Wait for app.capitalos.mobile to idle
+    t =   290.63s     Find the "Синий" Button
+    t =   291.46s     Check for interrupting elements affecting "Синий" Button
+    t =   291.98s     Synthesize event
+    t =   292.29s     Wait for app.capitalos.mobile to idle
+    t =   294.33s Waiting 6.0s for "Зелёный" Button to exist
+    t =   295.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Зелёный" Button`
+    t =   295.36s         Checking existence of `"Зелёный" Button`
+    t =   296.56s Find the "Зелёный" Button
+    t =   297.71s Checking existence of `"Зелёный" Button`
+    t =   298.93s Find the "Зелёный" Button
+DEMO|1798120079.379|tap|245.2|349.0|51.3|75.3|Тема: Зелёный
+    t =   299.97s Tap "Зелёный" Button
+    t =   299.97s     Wait for app.capitalos.mobile to idle
+    t =   299.98s     Find the "Зелёный" Button
+    t =   301.04s     Check for interrupting elements affecting "Зелёный" Button
+    t =   301.55s     Synthesize event
+    t =   301.87s     Wait for app.capitalos.mobile to idle
+    t =   303.78s Waiting 6.0s for "Оранжевый" Button to exist
+    t =   304.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Оранжевый" Button`
+    t =   304.80s         Checking existence of `"Оранжевый" Button`
+    t =   306.00s Find the "Оранжевый" Button
+    t =   307.15s Checking existence of `"Оранжевый" Button`
+    t =   308.27s Find the "Оранжевый" Button
+DEMO|1798120088.754|tap|68.2|349.0|69.7|75.3|Тема: Оранжевый
+    t =   309.34s Tap "Оранжевый" Button
+    t =   309.34s     Wait for app.capitalos.mobile to idle
+    t =   309.36s     Find the "Оранжевый" Button
+    t =   310.51s     Check for interrupting elements affecting "Оранжевый" Button
+    t =   311.13s     Synthesize event
+    t =   311.45s     Wait for app.capitalos.mobile to idle
+    t =   313.20s Waiting 6.0s for "Розовый" Button to exist
+    t =   314.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Розовый" Button`
+    t =   314.25s         Checking existence of `"Розовый" Button`
+    t =   315.26s Find the "Розовый" Button
+    t =   316.38s Checking existence of `"Розовый" Button`
+    t =   317.48s Find the "Розовый" Button
+DEMO|1798120097.974|tap|245.2|248.7|51.0|75.3|Тема: Розовый
+    t =   318.56s Tap "Розовый" Button
+    t =   318.56s     Wait for app.capitalos.mobile to idle
+    t =   318.57s     Find the "Розовый" Button
+    t =   319.74s     Check for interrupting elements affecting "Розовый" Button
+    t =   320.33s     Synthesize event
+    t =   320.65s     Wait for app.capitalos.mobile to idle
+    t =   322.75s Waiting 6.0s for "Фиолетовый" Button to exist
+    t =   323.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Фиолетовый" Button`
+    t =   323.78s         Checking existence of `"Фиолетовый" Button`
+    t =   325.00s Find the "Фиолетовый" Button
+    t =   326.18s Checking existence of `"Фиолетовый" Button`
+    t =   327.44s Find the "Фиолетовый" Button
+DEMO|1798120108.155|tap|156.7|248.7|73.7|75.3|Тема: Фиолетовый
+    t =   328.74s Tap "Фиолетовый" Button
+    t =   328.75s     Wait for app.capitalos.mobile to idle
+    t =   328.76s     Find the "Фиолетовый" Button
+    t =   329.86s     Check for interrupting elements affecting "Фиолетовый" Button
+    t =   330.43s     Synthesize event
+    t =   330.76s     Wait for app.capitalos.mobile to idle
+    t =   333.43s Waiting 6.0s for Button (First Match) to exist
+    t =   334.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   334.44s         Checking existence of `Button (First Match)`
+    t =   334.56s Find the Button (First Match)
+    t =   334.73s Checking existence of `"BackButton" Button`
+    t =   334.84s Find the "BackButton" Button
+DEMO|1798120114.373|tap|38.0|84.0|44.0|44.0|Назад
+    t =   334.98s Tap "BackButton" Button
+    t =   334.98s     Wait for app.capitalos.mobile to idle
+    t =   334.99s     Find the "BackButton" Button
+    t =   335.11s     Check for interrupting elements affecting "BackButton" Button
+    t =   335.63s     Synthesize event
+    t =   336.00s     Wait for app.capitalos.mobile to idle
+DEMO|1798120117.955|mark|0.0|0.0|0.0|0.0|widgets
+    t =   338.55s Checking existence of `Window (First Match)`
+    t =   338.56s Find the Window (First Match)
+DEMO|1798120118.001|swipeUp|201.0|437.0|402.0|874.0|Листаем профиль
+    t =   338.61s Swipe up Window at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   338.61s     Wait for app.capitalos.mobile to idle
+    t =   338.62s     Find the Window at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   338.66s     Check for interrupting elements affecting Window
+    t =   339.33s     Synthesize event
+    t =   339.88s     Wait for app.capitalos.mobile to idle
+    t =   343.51s Waiting 6.0s for Button (First Match) to exist
+    t =   344.54s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   344.54s         Checking existence of `Button (First Match)`
+    t =   346.56s         Capturing element debug description
+    t =   347.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   347.55s         Checking existence of `Button (First Match)`
+    t =   349.33s         Capturing element debug description
+    t =   349.51s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   349.51s         Checking existence of `Button (First Match)`
+    t =   349.81s         Capturing element debug description
+    t =   349.81s     Checking existence of `Button (First Match)`
+    t =   353.99s Collecting debug information to assist test failure triage
+    t =   353.99s     Requesting snapshot of accessibility hierarchy for app with pid 19217
+DEMO|1798120134.798|miss|0.0|0.0|0.0|0.0|Виджеты
+DEMO|1798120134.798|mark|0.0|0.0|0.0|0.0|quick
+    t =   355.39s Waiting 6.0s for "Обзор" Button to exist
+    t =   356.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Обзор" Button`
+    t =   356.40s         Checking existence of `"Обзор" Button`
+    t =   356.47s Find the "Обзор" Button
+    t =   356.55s Checking existence of `"Обзор" Button`
+    t =   356.65s Find the "Обзор" Button
+DEMO|1798120136.138|tap|54.7|802.7|71.3|52.0|Вкладка «Обзор»
+    t =   356.73s Tap "Обзор" Button
+    t =   356.73s     Wait for app.capitalos.mobile to idle
+    t =   356.74s     Find the "Обзор" Button
+    t =   356.80s     Check for interrupting elements affecting "Обзор" Button
+    t =   357.72s     Synthesize event
+    t =   358.22s     Wait for app.capitalos.mobile to idle
+    t =   361.40s Waiting 4.0s for "Операции" Button to exist
+    t =   362.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Операции" Button`
+    t =   362.42s         Checking existence of `"Операции" Button`
+    t =   362.48s Checking existence of `"Операции" Button`
+    t =   362.53s Find the "Операции" Button
+DEMO|1798120141.996|press|127.8|802.5|71.0|57.0|Быстрые действия
+    t =   362.59s Press "Операции" Button for 1.0 seconds
+    t =   362.59s     Wait for app.capitalos.mobile to idle
+    t =   362.60s     Find the "Операции" Button
+    t =   362.67s     Check for interrupting elements affecting "Операции" Button
+    t =   363.66s     Synthesize event
+    t =   366.17s     Wait for app.capitalos.mobile to idle
+    t =   370.52s Tap Target Application 'app.capitalos.mobile'[0.50, 0.20]
+    t =   370.52s     Wait for app.capitalos.mobile to idle
+    t =   370.53s     Find the Target Application 'app.capitalos.mobile'
+    t =   371.44s     Check for interrupting elements affecting "CAPITAL OS" Application
+    t =   372.28s     Synthesize event
+    t =   372.28s         Find the Target Application 'app.capitalos.mobile'
+    t =   372.93s         Find the Target Application 'app.capitalos.mobile'
+    t =   373.54s         Find the Target Application 'app.capitalos.mobile'
+    t =   374.41s     Wait for app.capitalos.mobile to idle
+DEMO|1798120156.645|mark|0.0|0.0|0.0|0.0|end
+    t =   378.31s Tear Down
+Test Case '-[CapitalOSDemo.DemoTour testTour]' passed (380.686 seconds).
+Test Suite 'DemoTour' passed at 2026-12-24 13:49:20.100.
+	 Executed 1 test, with 0 failures (0 unexpected) in 380.686 (380.690) seconds
+Test Suite 'CapitalOSDemo.xctest' passed at 2026-12-24 13:49:20.101.
+	 Executed 1 test, with 0 failures (0 unexpected) in 380.686 (380.692) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 13:49:20.102.
+	 Executed 1 test, with 0 failures (0 unexpected) in 380.686 (380.694) seconds
+2026-12-24 13:50:10.959 xcodebuild[17297:52937] [MT] IDETestOperationsObserverDebug: 458.683 elapsed -- Testing started completed.
+2026-12-24 13:50:10.959 xcodebuild[17297:52937] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 13:50:10.959 xcodebuild[17297:52937] [MT] IDETestOperationsObserverDebug: 458.683 sec, +458.683 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/capital-os/capital-os/build/Logs/Test/Test-CapitalOS-2026.12.24_13-42-26-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
