@@ -99,6 +99,9 @@ jobs:
       - name: Сохранить снимки в ветку ci-screenshots
         if: github.event_name != 'pull_request'
         run: |
+          # Полноразмерные JPEG (для промо-роликов и стора), остальное — уменьшенные PNG.
+          mkdir -p /tmp/full
+          for f in shots/*.png; do sips -s format jpeg -s formatOptions 92 "$f" --out "/tmp/full/$(basename "$f" .png).jpg" >/dev/null; done
           sips -Z 1100 shots/*.png >/dev/null
           mv shots /tmp/shots
           git config user.name "github-actions[bot]"
@@ -109,8 +112,8 @@ jobs:
             git checkout --orphan ci-screenshots
             git rm -rf -q .
           fi
-          rm -rf screens && mkdir screens && cp /tmp/shots/*.png screens/
-          git add screens
+          rm -rf screens screens-full && mkdir screens screens-full && cp /tmp/shots/*.png screens/ && cp /tmp/full/*.jpg screens-full/
+          git add -A screens screens-full
           git commit -q -m "Screenshots for ${GITHUB_SHA::7}" || exit 0
           git push origin ci-screenshots
 
