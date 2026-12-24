@@ -16,7 +16,6 @@ struct CapitalOSApp: App {
                 .environment(\.locale, settings.locale)
                 .preferredColorScheme(settings.colorScheme)
                 .tint(Palette.accent)
-                .id(settings.colorTheme)
         }
     }
 }

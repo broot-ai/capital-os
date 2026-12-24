@@ -107,7 +107,17 @@ final class DemoTour: XCTestCase {
             tap(button(name), "Тема: \(name)", after: 1.1)
         }
         pause(0.6)
-        tap(app.navigationBars.buttons.firstMatch, "Назад", after: 1.0)
+        tap(app.navigationBars.buttons.firstMatch, "Назад", after: 1.2)
+
+        // 6б. Галерея виджетов
+        mark("widgets")
+        swipe(true, "Листаем профиль", after: 1.2)
+        if tap(button(containing: "Виджеты"), "Виджеты", after: 1.8) {
+            swipe(true, "Листаем виджеты", after: 1.8)
+            swipe(true, "Листаем виджеты", after: 1.8)
+            swipe(false, "Наверх", slow: false, after: 0.6)
+            tap(app.navigationBars.buttons.firstMatch, "Назад", after: 1.0)
+        }
 
         // 7. Быстрые действия: долгое нажатие на вкладку
         mark("quick")

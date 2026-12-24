@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import Observation
 
 /// Цветовые темы — системные цвета iOS (как акцентные цвета в настройках iPhone).
 /// Значения — официальные systemBlue, systemPurple и т. д. для светлого и тёмного режима.
@@ -71,9 +72,20 @@ enum ColorTheme: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+/// Наблюдаемое хранилище темы: экраны, которые читают Palette.accent, перерисовываются сами.
+@Observable final class ThemeBox: @unchecked Sendable {
+    var value: ColorTheme = .purple
+}
+
 /// Текущая цветовая тема процесса (приложение — из настроек, виджет — из снимка).
+/// FIX(iOS-темы): раньше смена темы пересоздавала всё приложение (.id), и пользователя
+/// выкидывало с экрана выбора темы на «Обзор». Теперь цвета обновляются на месте.
 enum ThemeStore {
-    nonisolated(unsafe) static var current: ColorTheme = .purple
+    nonisolated(unsafe) static let box = ThemeBox()
+    static var current: ColorTheme {
+        get { box.value }
+        set { box.value = newValue }
+    }
 }
 
 /// Палитра CAPITAL OS. Акцентные цвета зависят от выбранной темы.
