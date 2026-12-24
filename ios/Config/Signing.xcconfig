@@ -1,0 +1,7 @@
+// CAPITAL OS — подпись приложения.
+//
+// Если Xcode пишет, что идентификатор уже занят (например, "Failed to register bundle identifier"),
+// замените строку ниже на свой уникальный вариант, например app.capitalos.zhamil.
+// Отсюда автоматически берутся: Bundle ID приложения, расширения виджетов (… .widgets)
+// и общей группы данных App Group (group.…), поэтому больше ничего менять не нужно.
+APP_BUNDLE_ID = app.capitalos.mobile

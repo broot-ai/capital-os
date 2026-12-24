@@ -1,0 +1,76 @@
+name: iOS demo recording
+
+# Запись экрана симулятора во время демо-тура (UI-тест CapitalOSDemo) — исходник для промо-роликов.
+# Запускается при изменении самого тура или этого файла (и вручную); результат — в ветке ci-demo.
+on:
+  push:
+    branches: [ios-swiftui]
+    paths: ["ios/CapitalOSDemo/**", ".github/workflows/ios-demo.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-demo
+  cancel-in-progress: true
+
+jobs:
+  record:
+    name: Запись демо-тура
+    # ARM-машины macOS у GitHub часто перегружены — запись идёт на Intel-пуле.
+    runs-on: macos-15-intel
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Симулятор и сборка
+        run: |
+          set -e
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$XC" ] && sudo xcode-select -s "$XC"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          [ -z "$DEVICE" ] && DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "DEVICE=$DEVICE" >> $GITHUB_ENV
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b || true
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcodebuild build-for-testing -project ios/CapitalOS.xcodeproj -scheme CapitalOS -destination "id=$DEVICE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+          # Прогрев: первый запуск на холодном симуляторе медленный.
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/CapitalOS.app
+          xcrun simctl launch "$DEVICE" app.capitalos.mobile -theme dark
+          sleep 25
+          xcrun simctl terminate "$DEVICE" app.capitalos.mobile || true
+      - name: Тур под запись экрана
+        run: |
+          mkdir -p demo
+          xcrun simctl io "$DEVICE" recordVideo --codec=h264 --force demo/raw.mp4 &
+          REC=$!
+          python3 -c 'import time; print(f"{time.time():.3f}")' > demo/rec_start.txt
+          sleep 2
+          xcodebuild test-without-building -project ios/CapitalOS.xcodeproj -scheme CapitalOS -destination "id=$DEVICE" \
+            -derivedDataPath build -only-testing:CapitalOSDemo/DemoTour/testTour CODE_SIGNING_ALLOWED=NO 2>&1 | tee demo/test.log || true
+          sleep 2
+          kill -INT $REC || true
+          wait $REC || true
+          grep -o "DEMO|.*" demo/test.log > demo/events.txt || true
+          ls -la demo
+          wc -l demo/events.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo
+          path: demo/
+      - name: Сохранить в ветку ci-demo
+        run: |
+          mv demo /tmp/demo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ci-demo-new
+          git rm -rf -q .
+          cp /tmp/demo/raw.mp4 /tmp/demo/events.txt /tmp/demo/rec_start.txt .
+          tail -200 /tmp/demo/test.log > test-tail.log
+          git add raw.mp4 events.txt rec_start.txt test-tail.log
+          git commit -q -m "Demo recording for ${GITHUB_SHA::7}"
+          git push -f origin HEAD:ci-demo

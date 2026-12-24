@@ -93,3 +93,20 @@ dist/ (PWA) ──cap sync──► ios/App (WKWebView) ── плагины: S
 ## Сборка
 
 `vite.config.ts`: `manualChunks` повторяет 1.1 (`charts`, `database`). `__APP_VERSION__` (major.minor из package.json) показывается в профиле.
+
+## iOS-приложение (`ios/`, с 29.11.2026)
+
+Нативный SwiftUI (iOS 26, Liquid Glass) вместо обёртки Capacitor — решение владельца. `capacitor.config.ts` остаётся как вариант для Android.
+
+```
+ios/CapitalCore (Swift Package, только Foundation)  ← порт src/core, сверка на общих JSON-фикстурах
+ios/CapitalOS
+  App/        CapitalOSApp, RootView (TabView + tabViewBottomAccessory), блокировка, шторка
+  Model/      AppSettings (UserDefaults), LedgerStore (JSON-файл, Data Protection), AppState, Services
+              (курсы Frankfurter, Face ID, локальные уведомления)
+  Design/     палитра веб-версии, фон, GlassCard, AmountText (моноширинные цифры)
+  Views/      Overview, Transactions, Analytics, Debts, Accounts, формы, Profile/настройки
+  Localization/ WebStrings (генерируется из src/i18n/en.ts) + ExtraStrings (только iOS)
+```
+
+Формат данных и файла экспорта у iOS и веб-версии один и тот же, поэтому книгу можно переносить в обе стороны.
