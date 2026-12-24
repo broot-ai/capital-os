@@ -19,10 +19,17 @@
 			remoteGlobalIDString = CA905000000000000000000C;
 			remoteInfo = CapitalWidgets;
 		};
+		CA905000000000000000000D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA905000000000000000000B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA905000000000000000000E;
+			remoteInfo = CapitalOS;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		CA905000000000000000000D /* Embed Foundation Extensions */ = {
+		CA905000000000000000000F /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
@@ -36,8 +43,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		CA905000000000000000000E /* CapitalOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CapitalOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA9050000000000000000010 /* CapitalOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CapitalOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA9050000000000000000009 /* CapitalWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CapitalWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA9050000000000000000011 /* CapitalOSDemo.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CapitalOSDemo.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA9050000000000000000001 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		CA9050000000000000000002 /* CapitalOS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = CapitalOS-Info.plist; sourceTree = "<group>"; };
 		CA9050000000000000000003 /* Widgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Widgets-Info.plist; sourceTree = "<group>"; };
@@ -46,25 +54,30 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		CA905000000000000000000F /* CapitalOS */ = {
+		CA9050000000000000000012 /* CapitalOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CapitalOS;
 			sourceTree = "<group>";
 		};
-		CA9050000000000000000010 /* Shared */ = {
+		CA9050000000000000000013 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		CA9050000000000000000011 /* CapitalWidgets */ = {
+		CA9050000000000000000014 /* CapitalWidgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CapitalWidgets;
+			sourceTree = "<group>";
+		};
+		CA9050000000000000000015 /* CapitalOSDemo */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CapitalOSDemo;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		CA9050000000000000000012 /* Frameworks */ = {
+		CA9050000000000000000016 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -72,7 +85,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CA9050000000000000000013 /* Frameworks */ = {
+		CA9050000000000000000017 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA9050000000000000000018 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -82,18 +102,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		CA9050000000000000000014 = {
+		CA9050000000000000000019 = {
 			isa = PBXGroup;
 			children = (
-				CA905000000000000000000F /* CapitalOS */,
-				CA9050000000000000000010 /* Shared */,
-				CA9050000000000000000011 /* CapitalWidgets */,
-				CA9050000000000000000015 /* Config */,
-				CA9050000000000000000016 /* Products */,
+				CA9050000000000000000012 /* CapitalOS */,
+				CA9050000000000000000013 /* Shared */,
+				CA9050000000000000000014 /* CapitalWidgets */,
+				CA9050000000000000000015 /* CapitalOSDemo */,
+				CA905000000000000000001A /* Config */,
+				CA905000000000000000001B /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		CA9050000000000000000015 /* Config */ = {
+		CA905000000000000000001A /* Config */ = {
 			isa = PBXGroup;
 			children = (
 				CA9050000000000000000001 /* Signing.xcconfig */,
@@ -105,11 +126,12 @@
 			path = Config;
 			sourceTree = "<group>";
 		};
-		CA9050000000000000000016 /* Products */ = {
+		CA905000000000000000001B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CA905000000000000000000E /* CapitalOS.app */,
+				CA9050000000000000000010 /* CapitalOS.app */,
 				CA9050000000000000000009 /* CapitalWidgets.appex */,
+				CA9050000000000000000011 /* CapitalOSDemo.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -117,52 +139,73 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CA9050000000000000000017 /* CapitalOS */ = {
+		CA905000000000000000000E /* CapitalOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CA9050000000000000000018 /* Build configuration list for PBXNativeTarget "CapitalOS" */;
+			buildConfigurationList = CA905000000000000000001C /* Build configuration list for PBXNativeTarget "CapitalOS" */;
 			buildPhases = (
-				CA9050000000000000000019 /* Sources */,
-				CA9050000000000000000012 /* Frameworks */,
-				CA905000000000000000001A /* Resources */,
-				CA905000000000000000000D /* Embed Foundation Extensions */,
+				CA905000000000000000001D /* Sources */,
+				CA9050000000000000000016 /* Frameworks */,
+				CA905000000000000000001E /* Resources */,
+				CA905000000000000000000F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				CA905000000000000000001B /* PBXTargetDependency */,
+				CA905000000000000000001F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				CA905000000000000000000F /* CapitalOS */,
-				CA9050000000000000000010 /* Shared */,
+				CA9050000000000000000012 /* CapitalOS */,
+				CA9050000000000000000013 /* Shared */,
 			);
 			name = CapitalOS;
 			packageProductDependencies = (
 				CA9050000000000000000007 /* CapitalCore */,
 			);
 			productName = CapitalOS;
-			productReference = CA905000000000000000000E /* CapitalOS.app */;
+			productReference = CA9050000000000000000010 /* CapitalOS.app */;
 			productType = "com.apple.product-type.application";
 		};
 		CA905000000000000000000C /* CapitalWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CA905000000000000000001C /* Build configuration list for PBXNativeTarget "CapitalWidgets" */;
+			buildConfigurationList = CA9050000000000000000020 /* Build configuration list for PBXNativeTarget "CapitalWidgets" */;
 			buildPhases = (
-				CA905000000000000000001D /* Sources */,
-				CA9050000000000000000013 /* Frameworks */,
-				CA905000000000000000001E /* Resources */,
+				CA9050000000000000000021 /* Sources */,
+				CA9050000000000000000017 /* Frameworks */,
+				CA9050000000000000000022 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				CA9050000000000000000011 /* CapitalWidgets */,
-				CA9050000000000000000010 /* Shared */,
+				CA9050000000000000000014 /* CapitalWidgets */,
+				CA9050000000000000000013 /* Shared */,
 			);
 			name = CapitalWidgets;
 			productName = CapitalWidgets;
 			productReference = CA9050000000000000000009 /* CapitalWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		CA9050000000000000000023 /* CapitalOSDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA9050000000000000000024 /* Build configuration list for PBXNativeTarget "CapitalOSDemo" */;
+			buildPhases = (
+				CA9050000000000000000025 /* Sources */,
+				CA9050000000000000000018 /* Frameworks */,
+				CA9050000000000000000026 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA9050000000000000000027 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA9050000000000000000015 /* CapitalOSDemo */,
+			);
+			name = CapitalOSDemo;
+			productName = CapitalOSDemo;
+			productReference = CA9050000000000000000011 /* CapitalOSDemo.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -174,15 +217,19 @@
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
-					CA9050000000000000000017 = {
+					CA905000000000000000000E = {
 						CreatedOnToolsVersion = 26.0;
 					};
 					CA905000000000000000000C = {
 						CreatedOnToolsVersion = 26.0;
 					};
+					CA9050000000000000000023 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = CA905000000000000000000E;
+					};
 				};
 			};
-			buildConfigurationList = CA905000000000000000001F /* Build configuration list for PBXProject "CapitalOS" */;
+			buildConfigurationList = CA9050000000000000000028 /* Build configuration list for PBXProject "CapitalOS" */;
 			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -190,31 +237,39 @@
 				en,
 				Base,
 			);
-			mainGroup = CA9050000000000000000014;
+			mainGroup = CA9050000000000000000019;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				CA9050000000000000000020 /* XCLocalSwiftPackageReference "CapitalCore" */,
+				CA9050000000000000000029 /* XCLocalSwiftPackageReference "CapitalCore" */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = CA9050000000000000000016 /* Products */;
+			productRefGroup = CA905000000000000000001B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CA9050000000000000000017 /* CapitalOS */,
+				CA905000000000000000000E /* CapitalOS */,
 				CA905000000000000000000C /* CapitalWidgets */,
+				CA9050000000000000000023 /* CapitalOSDemo */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		CA905000000000000000001A /* Resources */ = {
+		CA905000000000000000001E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CA905000000000000000001E /* Resources */ = {
+		CA9050000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA9050000000000000000026 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -224,14 +279,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		CA9050000000000000000019 /* Sources */ = {
+		CA905000000000000000001D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CA905000000000000000001D /* Sources */ = {
+		CA9050000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA9050000000000000000025 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -241,15 +303,20 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		CA905000000000000000001B /* PBXTargetDependency */ = {
+		CA905000000000000000001F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = CA905000000000000000000C /* CapitalWidgets */;
 			targetProxy = CA905000000000000000000A /* PBXContainerItemProxy */;
 		};
+		CA9050000000000000000027 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA905000000000000000000E /* CapitalOS */;
+			targetProxy = CA905000000000000000000D /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		CA9050000000000000000021 /* Debug */ = {
+		CA905000000000000000002A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CA9050000000000000000001 /* Signing.xcconfig */;
 			buildSettings = {
@@ -282,7 +349,7 @@
 			};
 			name = Debug;
 		};
-		CA9050000000000000000022 /* Release */ = {
+		CA905000000000000000002B /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CA9050000000000000000001 /* Signing.xcconfig */;
 			buildSettings = {
@@ -308,7 +375,7 @@
 			};
 			name = Release;
 		};
-		CA9050000000000000000023 /* Debug */ = {
+		CA905000000000000000002C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -342,7 +409,7 @@
 			};
 			name = Debug;
 		};
-		CA9050000000000000000024 /* Release */ = {
+		CA905000000000000000002D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -376,7 +443,7 @@
 			};
 			name = Release;
 		};
-		CA9050000000000000000025 /* Debug */ = {
+		CA905000000000000000002E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
@@ -401,7 +468,7 @@
 			};
 			name = Debug;
 		};
-		CA9050000000000000000026 /* Release */ = {
+		CA905000000000000000002F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
@@ -423,35 +490,76 @@
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CA9050000000000000000030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).demo";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CapitalOS;
+			};
+			name = Debug;
+		};
+		CA9050000000000000000031 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).demo";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CapitalOS;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CA905000000000000000001F /* Build configuration list for PBXProject "CapitalOS" */ = {
+		CA9050000000000000000028 /* Build configuration list for PBXProject "CapitalOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CA9050000000000000000021 /* Debug */,
-				CA9050000000000000000022 /* Release */,
+				CA905000000000000000002A /* Debug */,
+				CA905000000000000000002B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CA9050000000000000000018 /* Build configuration list for PBXNativeTarget "CapitalOS" */ = {
+		CA905000000000000000001C /* Build configuration list for PBXNativeTarget "CapitalOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CA9050000000000000000023 /* Debug */,
-				CA9050000000000000000024 /* Release */,
+				CA905000000000000000002C /* Debug */,
+				CA905000000000000000002D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CA905000000000000000001C /* Build configuration list for PBXNativeTarget "CapitalWidgets" */ = {
+		CA9050000000000000000020 /* Build configuration list for PBXNativeTarget "CapitalWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CA9050000000000000000025 /* Debug */,
-				CA9050000000000000000026 /* Release */,
+				CA905000000000000000002E /* Debug */,
+				CA905000000000000000002F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA9050000000000000000024 /* Build configuration list for PBXNativeTarget "CapitalOSDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA9050000000000000000030 /* Debug */,
+				CA9050000000000000000031 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -459,7 +567,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		CA9050000000000000000020 /* XCLocalSwiftPackageReference "CapitalCore" */ = {
+		CA9050000000000000000029 /* XCLocalSwiftPackageReference "CapitalCore" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = CapitalCore;
 		};

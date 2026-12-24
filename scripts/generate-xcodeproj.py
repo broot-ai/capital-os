@@ -4,7 +4,8 @@
 
 Цели:
   • CapitalOS          — приложение: папки CapitalOS/ + Shared/, пакет CapitalCore, встраивает расширение;
-  • CapitalWidgets     — расширение WidgetKit: папки CapitalWidgets/ + Shared/.
+  • CapitalWidgets     — расширение WidgetKit: папки CapitalWidgets/ + Shared/;
+  • CapitalOSDemo      — UI-тест «демо-тур»: проходит приложение как пользователь (для промо-записи в CI).
 Папки синхронизированы: новые .swift-файлы подхватываются без правки проекта.
 Подпись и идентификаторы — Config/Signing.xcconfig (APP_BUNDLE_ID).
 
@@ -116,6 +117,19 @@ WIDGETS = {
     "TARGETED_DEVICE_FAMILY": '"1,2"',
 }
 
+DEMO = {
+    "CODE_SIGN_STYLE": "Automatic",
+    "DEVELOPMENT_TEAM": '""',
+    "GENERATE_INFOPLIST_FILE": "YES",
+    "PRODUCT_BUNDLE_IDENTIFIER": '"$(APP_BUNDLE_ID).demo"',
+    "PRODUCT_NAME": '"$(TARGET_NAME)"',
+    "SUPPORTED_PLATFORMS": '"iphoneos iphonesimulator"',
+    "SUPPORTS_MACCATALYST": "NO",
+    "SWIFT_EMIT_LOC_STRINGS": "NO",
+    "TARGETED_DEVICE_FAMILY": '"1,2"',
+    "TEST_TARGET_NAME": "CapitalOS",
+}
+
 
 def sync_group(key, path):
     return f"""		{I(key)} /* {path} */ = {{
@@ -169,6 +183,13 @@ P = f"""// !$*UTF8*$!
 			remoteGlobalIDString = {I('t_widgets')};
 			remoteInfo = CapitalWidgets;
 		}};
+		{I('proxy_demo')} /* PBXContainerItemProxy */ = {{
+			isa = PBXContainerItemProxy;
+			containerPortal = {I('project')} /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = {I('t_app')};
+			remoteInfo = CapitalOS;
+		}};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -188,6 +209,7 @@ P = f"""// !$*UTF8*$!
 /* Begin PBXFileReference section */
 		{I('app')} /* CapitalOS.app */ = {{isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CapitalOS.app; sourceTree = BUILT_PRODUCTS_DIR; }};
 		{I('appex')} /* CapitalWidgets.appex */ = {{isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CapitalWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; }};
+		{I('xctest')} /* CapitalOSDemo.xctest */ = {{isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CapitalOSDemo.xctest; sourceTree = BUILT_PRODUCTS_DIR; }};
 {file_refs}
 /* End PBXFileReference section */
 
@@ -195,6 +217,7 @@ P = f"""// !$*UTF8*$!
 {sync_group('g_app', 'CapitalOS')}
 {sync_group('g_shared', 'Shared')}
 {sync_group('g_widgets', 'CapitalWidgets')}
+{sync_group('g_demo', 'CapitalOSDemo')}
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -213,6 +236,13 @@ P = f"""// !$*UTF8*$!
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
+		{I('fw_demo')} /* Frameworks */ = {{
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -222,6 +252,7 @@ P = f"""// !$*UTF8*$!
 				{I('g_app')} /* CapitalOS */,
 				{I('g_shared')} /* Shared */,
 				{I('g_widgets')} /* CapitalWidgets */,
+				{I('g_demo')} /* CapitalOSDemo */,
 				{I('config')} /* Config */,
 				{I('products')} /* Products */,
 			);
@@ -240,6 +271,7 @@ P = f"""// !$*UTF8*$!
 			children = (
 				{I('app')} /* CapitalOS.app */,
 				{I('appex')} /* CapitalWidgets.appex */,
+				{I('xctest')} /* CapitalOSDemo.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -294,6 +326,27 @@ P = f"""// !$*UTF8*$!
 			productReference = {I('appex')} /* CapitalWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		}};
+		{I('t_demo')} /* CapitalOSDemo */ = {{
+			isa = PBXNativeTarget;
+			buildConfigurationList = {I('cl_demo')} /* Build configuration list for PBXNativeTarget "CapitalOSDemo" */;
+			buildPhases = (
+				{I('src_demo')} /* Sources */,
+				{I('fw_demo')} /* Frameworks */,
+				{I('res_demo')} /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				{I('dep_demo')} /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				{I('g_demo')} /* CapitalOSDemo */,
+			);
+			name = CapitalOSDemo;
+			productName = CapitalOSDemo;
+			productReference = {I('xctest')} /* CapitalOSDemo.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		}};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -309,6 +362,10 @@ P = f"""// !$*UTF8*$!
 					}};
 					{I('t_widgets')} = {{
 						CreatedOnToolsVersion = 26.0;
+					}};
+					{I('t_demo')} = {{
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = {I('t_app')};
 					}};
 				}};
 			}};
@@ -332,6 +389,7 @@ P = f"""// !$*UTF8*$!
 			targets = (
 				{I('t_app')} /* CapitalOS */,
 				{I('t_widgets')} /* CapitalWidgets */,
+				{I('t_demo')} /* CapitalOSDemo */,
 			);
 		}};
 /* End PBXProject section */
@@ -345,6 +403,13 @@ P = f"""// !$*UTF8*$!
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
 		{I('res_widgets')} /* Resources */ = {{
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
+		{I('res_demo')} /* Resources */ = {{
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -368,6 +433,13 @@ P = f"""// !$*UTF8*$!
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
+		{I('src_demo')} /* Sources */ = {{
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -375,6 +447,11 @@ P = f"""// !$*UTF8*$!
 			isa = PBXTargetDependency;
 			target = {I('t_widgets')} /* CapitalWidgets */;
 			targetProxy = {I('proxy')} /* PBXContainerItemProxy */;
+		}};
+		{I('dep_demo')} /* PBXTargetDependency */ = {{
+			isa = PBXTargetDependency;
+			target = {I('t_app')} /* CapitalOS */;
+			targetProxy = {I('proxy_demo')} /* PBXContainerItemProxy */;
 		}};
 /* End PBXTargetDependency section */
 
@@ -385,6 +462,8 @@ P = f"""// !$*UTF8*$!
 {config('c_app_release', 'Release', APP)}
 {config('c_widgets_debug', 'Debug', WIDGETS)}
 {config('c_widgets_release', 'Release', WIDGETS)}
+{config('c_demo_debug', 'Debug', DEMO)}
+{config('c_demo_release', 'Release', DEMO)}
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -411,6 +490,15 @@ P = f"""// !$*UTF8*$!
 			buildConfigurations = (
 				{I('c_widgets_debug')} /* Debug */,
 				{I('c_widgets_release')} /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		}};
+		{I('cl_demo')} /* Build configuration list for PBXNativeTarget "CapitalOSDemo" */ = {{
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				{I('c_demo_debug')} /* Debug */,
+				{I('c_demo_release')} /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -450,6 +538,11 @@ scheme = f"""<?xml version="1.0" encoding="UTF-8"?>
       </BuildActionEntries>
    </BuildAction>
    <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
+      <Testables>
+         <TestableReference skipped = "NO">
+            {ref('t_demo', 'CapitalOSDemo', 'CapitalOSDemo.xctest')}
+         </TestableReference>
+      </Testables>
    </TestAction>
    <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle = "0" useCustomWorkingDirectory = "NO" ignoresPersistentStateOnLaunch = "NO" debugDocumentVersioning = "YES" debugServiceExtension = "internal" allowLocationSimulation = "YES">
       <BuildableProductRunnable runnableDebuggingMode = "0">
